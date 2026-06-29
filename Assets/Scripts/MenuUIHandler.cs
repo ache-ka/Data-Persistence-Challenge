@@ -18,6 +18,12 @@ public class MenuUIHandler : MonoBehaviour
         
     }
 
+    
+    public void NewNameSelected(string inputPlayerName) {
+
+        DataManager.Instance.playerName = inputPlayerName;
+    }
+
     public void StartGame() {
 
         SceneManager.LoadScene(1);
@@ -31,4 +37,5 @@ public class MenuUIHandler : MonoBehaviour
         Application.Quit();
 #endif
     }
+
 }

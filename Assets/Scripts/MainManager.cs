@@ -19,6 +19,9 @@ public class MainManager : MonoBehaviour
 
     private bool m_GameOver = false;
 
+    public Text bestScoreText;
+    //public int bestScore = 0;
+
     // MIGRATED: InputAction replaces Input.GetKeyDown(KeyCode.Space)
     private InputAction m_LaunchAction;
 
@@ -26,6 +29,8 @@ public class MainManager : MonoBehaviour
     void Awake()
     {
         m_LaunchAction = new InputAction("Launch", InputActionType.Button, "<Keyboard>/space");
+
+        
     }
 
     // MIGRATED: enable the action while the component is active
@@ -57,6 +62,11 @@ public class MainManager : MonoBehaviour
                 brick.onDestroyed.AddListener(AddPoint);
             }
         }
+
+        if (DataManager.Instance != null) {
+
+            bestScoreText.text = "Best Score    " + DataManager.Instance.playerName + ": " + DataManager.Instance.bestScore;
+        }
     }
 
     private void Update()
@@ -76,6 +86,8 @@ public class MainManager : MonoBehaviour
         }
         else if (m_GameOver)
         {
+            SaveBestScore();
+
             if (m_LaunchAction.WasPressedThisFrame()) // MIGRATED: was Input.GetKeyDown(KeyCode.Space)
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
@@ -93,5 +105,14 @@ public class MainManager : MonoBehaviour
     {
         m_GameOver = true;
         GameOverText.SetActive(true);
+    }
+
+    public void SaveBestScore() {
+
+        if (m_Points > DataManager.Instance.bestScore) {
+            
+            DataManager.Instance.bestScore = m_Points;
+        }
+
     }
 }

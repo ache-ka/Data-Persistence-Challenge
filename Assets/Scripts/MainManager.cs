@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine.InputSystem; // MIGRATED: New Input System namespace
+using UnityEngine.InputSystem;
+using TMPro; // MIGRATED: New Input System namespace
 
 public class MainManager : MonoBehaviour
 {
@@ -63,9 +64,11 @@ public class MainManager : MonoBehaviour
             }
         }
 
+        //GameSetUp();//////////////////////////////////////
+
         if (DataManager.Instance != null) {
 
-            bestScoreText.text = "Best Score    " + DataManager.Instance.playerName + ": " + DataManager.Instance.bestScore;
+            bestScoreText.text = "Best Score    " + DataManager.Instance.bestPlayerName + ": " + DataManager.Instance.bestScore;
         }
     }
 
@@ -83,6 +86,7 @@ public class MainManager : MonoBehaviour
                 Ball.transform.SetParent(null);
                 Ball.AddForce(forceDir * 2.0f, ForceMode.VelocityChange);
             }
+
         }
         else if (m_GameOver)
         {
@@ -93,6 +97,13 @@ public class MainManager : MonoBehaviour
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             }
         }
+
+
+        /*bool hasBircks = GameObject.FindGameObjectsWithTag("Brick").Length > 0;
+        if (m_Started && !hasBircks) {
+
+            GameSetUp();
+        }*/
     }
 
     void AddPoint(int point)
@@ -112,7 +123,24 @@ public class MainManager : MonoBehaviour
         if (m_Points > DataManager.Instance.bestScore) {
             
             DataManager.Instance.bestScore = m_Points;
+            DataManager.Instance.bestPlayerName = DataManager.Instance.actualLastPlayerName;
         }
 
     }
+
+    /*public void GameSetUp() {
+
+        const float step = 0.6f;
+        int perLine = Mathf.FloorToInt(4.0f / step);
+
+        int[] pointCountArray = new[] { 1, 1, 2, 2, 5, 5 };
+        for (int i = 0; i < LineCount; ++i) {
+            for (int x = 0; x < perLine; ++x) {
+                Vector3 position = new Vector3(-1.5f + step * x, 2.5f + i * 0.3f, 0);
+                var brick = Instantiate(BrickPrefab, position, Quaternion.identity);
+                brick.PointValue = pointCountArray[i];
+                brick.onDestroyed.AddListener(AddPoint);
+            }
+        }
+    }*/
 }

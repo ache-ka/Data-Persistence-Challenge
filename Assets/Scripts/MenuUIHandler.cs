@@ -1,14 +1,26 @@
 #if UNITY_EDITOR
+using TMPro;
 using UnityEditor;
 #endif
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MenuUIHandler : MonoBehaviour
 {
+
+    public TextMeshProUGUI menuBestScoreText;
+    public TMP_InputField inputPlayerName;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if(DataManager.Instance != null ) {
+
+            menuBestScoreText.text = "Best Score    " + DataManager.Instance.bestPlayerName + ": " + DataManager.Instance.bestScore;
+            inputPlayerName.text = DataManager.Instance.actualLastPlayerName;
+        }
         
     }
 
@@ -21,7 +33,7 @@ public class MenuUIHandler : MonoBehaviour
     
     public void NewNameSelected(string inputPlayerName) {
 
-        DataManager.Instance.playerName = inputPlayerName;
+        DataManager.Instance.actualLastPlayerName = inputPlayerName;
     }
 
     public void StartGame() {
@@ -30,6 +42,8 @@ public class MenuUIHandler : MonoBehaviour
     }
 
     public void ExitGame() {
+
+        DataManager.Instance.ToJsonBestScore();
 
 #if UNITY_EDITOR
         EditorApplication.ExitPlaymode();
